@@ -4,11 +4,20 @@
 
 ## Install in a React project
 
-Use an npm account with read access to the package.
+Add the GitHub Packages registry for the Erden scope to the consuming project's `.npmrc`.
+
+```ini
+@erden-sh:registry=https://npm.pkg.github.com/
+```
+
+Sign in with a GitHub account that has access to the package. Use a personal access token (classic) with `read:packages` as the password.
 
 ```sh
+npm login --scope=@erden-sh --registry=https://npm.pkg.github.com/ --auth-type=legacy
 npm install @erden-sh/ui react@19 react-dom@19
 ```
+
+In GitHub Actions, use the workflow's `GITHUB_TOKEN` if the consuming repository has read access to the package. Otherwise, use a personal access token (classic) with `read:packages`. [GitHub Packages authentication](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-npm-registry#authenticating-to-github-packages)
 
 Import the compiled stylesheet once at the application entry. The consuming project can use its existing CSS tooling.
 
@@ -64,4 +73,6 @@ npm pack
 
 Install the generated `erden-sh-ui-0.1.0.tgz` with `npm install /absolute/path/to/erden-sh-ui-0.1.0.tgz` from a separate React project to test a release candidate.
 
-To release, update the version and run `npm publish` with an account authorized to publish under `@erden-sh`. The package uses restricted access on npmjs.com. Grant read access to the consuming accounts and CI tokens.
+Every push to `main`, including a merged pull request, runs type checking and publishes to GitHub Packages with the repository's `GITHUB_TOKEN`. The workflow appends `-main.<run-number>` to the base version in `package.json` and publishes that prerelease with the `latest` tag. For example, run 42 publishes `0.1.0-main.42` when the base version is `0.1.0`.
+
+New packages default to private visibility. Manage consumer access in the package settings. [Publishing to GitHub Packages](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-npm-registry#publishing-a-package)

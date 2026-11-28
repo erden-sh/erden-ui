@@ -1,0 +1,37 @@
+name: Publish to GitHub Packages
+
+on:
+  push:
+    branches: [main]
+
+concurrency:
+  group: publish-main
+  queue: max
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          registry-url: https://npm.pkg.github.com/
+          scope: '@erden-sh'
+      - run: npm ci
+      - run: npm run typecheck
+      - name: Pack a version for this run
+        run: |
+          base_version="$(node -p "require('./package.json').version")"
+          npm version "${base_version}-main.${GITHUB_RUN_NUMBER}" --no-git-tag-version
+          mkdir "$RUNNER_TEMP/erden-package"
+          npm pack --pack-destination "$RUNNER_TEMP/erden-package"
+      - name: Publish package
+        run: npm publish "$RUNNER_TEMP"/erden-package/*.tgz --tag latest
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
