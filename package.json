@@ -1,5 +1,5 @@
 {
-  "name": "@erden/ui",
+  "name": "@erden-sh/ui",
   "version": "0.1.0",
   "type": "module",
   "description": "Shared Erden React components, interaction patterns and visual themes.",

@@ -1,20 +1,20 @@
 # Erden UI
 
-`@erden/ui` is the shared UI library for Erden projects. It provides 25 React component families, seven visual themes, and the Quick actions and Access review patterns. The interactive components use Radix for keyboard navigation, focus management and portals. A consumer supplies its routing, data, permissions and persistence.
+`@erden-sh/ui` is the shared UI library for Erden projects. It provides 25 React component families, seven visual themes, and the Quick actions and Access review patterns. The interactive components use Radix for keyboard navigation, focus management and portals. A consumer supplies its routing, data, permissions and persistence.
 
 ## Install in a React project
 
 Use an npm account with read access to the package.
 
 ```sh
-npm install @erden/ui react@19 react-dom@19
+npm install @erden-sh/ui react@19 react-dom@19
 ```
 
 Import the compiled stylesheet once at the application entry. The consuming project can use its existing CSS tooling.
 
 ```tsx
-import { Badge, Button, Card, CardAction, CardHeader, CardTitle } from '@erden/ui';
-import '@erden/ui/styles.css';
+import { Badge, Button, Card, CardAction, CardHeader, CardTitle } from '@erden-sh/ui';
+import '@erden-sh/ui/styles.css';
 
 export function WorkspaceCard({ onInvite }: { onInvite: () => void }) {
     return (
@@ -31,7 +31,7 @@ export function WorkspaceCard({ onInvite }: { onInvite: () => void }) {
 }
 ```
 
-Each family also has an entry such as `@erden/ui/components/button`. The archive includes the license and third-party notices.
+Each family also has an entry such as `@erden-sh/ui/components/button`. The archive includes the license and third-party notices.
 
 ## Apply a theme
 
@@ -62,6 +62,6 @@ npm run typecheck
 npm pack
 ```
 
-Install the generated `erden-ui-0.1.0.tgz` with `npm install /absolute/path/to/erden-ui-0.1.0.tgz` from a separate React project to test a release candidate.
+Install the generated `erden-sh-ui-0.1.0.tgz` with `npm install /absolute/path/to/erden-sh-ui-0.1.0.tgz` from a separate React project to test a release candidate.
 
-To release, update the version and run `npm publish` with an account authorized to publish under `@erden`. The package uses restricted access on npmjs.com. Grant read access to the consuming accounts and CI tokens.
+To release, update the version and run `npm publish` with an account authorized to publish under `@erden-sh`. The package uses restricted access on npmjs.com. Grant read access to the consuming accounts and CI tokens.
