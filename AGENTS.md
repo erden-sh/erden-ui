@@ -1,0 +1,20 @@
+# AGENTS.md
+
+## Scope
+
+This repository owns `@socio/ui`, the shared React UI package for Erden projects. Keep routing, data fetching, permissions, persistence and localization in the consumer.
+
+## Source and public API
+
+- Put components and component hooks in `src/components/`. Export public components from `src/index.ts` and preserve existing `@socio/ui/components/*` imports.
+- Use relative imports with `.js` extensions so emitted ESM resolves in Node. Keep client directives on modules that need them.
+- Keep React and React DOM as peer dependencies. Declare libraries imported at runtime as dependencies.
+- Keep tokens and palettes in `src/styles/`. Maintain light and dark modes, including for components rendered in portals.
+- Preserve keyboard handling, focus behavior, accessible names and supported component variants when editing primitives.
+
+## Verification and releases
+
+- Use Node.js 24 and npm 11. Run `npm ci`, `npm run typecheck` and `npm pack`.
+- For changes to exports, styles or dependencies, install the tarball in a separate React 19 project and check root imports, component subpaths and `@socio/ui/styles.css`.
+- Keep the lockfile current. The build generates `dist/`.
+- Follow semver for public exports, component props and theme tokens. Publish only when requested.
