@@ -1,8 +1,8 @@
 {
-  "name": "@socio/ui",
+  "name": "@erden/ui",
   "version": "0.1.0",
   "type": "module",
-  "description": "Socio's React components, interaction patterns and visual themes.",
+  "description": "Shared Erden React components, interaction patterns and visual themes.",
   "license": "SEE LICENSE IN LICENSE",
   "files": [
     "dist",

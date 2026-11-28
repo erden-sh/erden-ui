@@ -1,4 +1,4 @@
-/* Socio web palette. The shared typography, layout and radii are in globals.css. */
+/* Shared web palette. The shared typography, layout and radii are in globals.css. */
 
 :root[data-theme='indigo'] {
     --brand: #3e52ce;

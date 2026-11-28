@@ -1,20 +1,20 @@
-# Socio UI
+# Erden UI
 
-`@socio/ui` provides Socio's 25 React component families, seven visual themes, and the Quick actions and Access review patterns. The interactive components use Radix for keyboard navigation, focus management and portals. A consumer supplies its routing, data, permissions and persistence.
+`@erden/ui` is the shared UI library for Erden projects. It provides 25 React component families, seven visual themes, and the Quick actions and Access review patterns. The interactive components use Radix for keyboard navigation, focus management and portals. A consumer supplies its routing, data, permissions and persistence.
 
 ## Install in a React project
 
 Use an npm account with read access to the package.
 
 ```sh
-npm install @socio/ui react@19 react-dom@19
+npm install @erden/ui react@19 react-dom@19
 ```
 
 Import the compiled stylesheet once at the application entry. The consuming project can use its existing CSS tooling.
 
 ```tsx
-import { Badge, Button, Card, CardAction, CardHeader, CardTitle } from '@socio/ui';
-import '@socio/ui/styles.css';
+import { Badge, Button, Card, CardAction, CardHeader, CardTitle } from '@erden/ui';
+import '@erden/ui/styles.css';
 
 export function WorkspaceCard({ onInvite }: { onInvite: () => void }) {
     return (
@@ -31,7 +31,7 @@ export function WorkspaceCard({ onInvite }: { onInvite: () => void }) {
 }
 ```
 
-Each family also has an entry such as `@socio/ui/components/button`. The archive includes the Socio license.
+Each family also has an entry such as `@erden/ui/components/button`. The archive includes the license and third-party notices.
 
 ## Apply a theme
 
@@ -43,7 +43,7 @@ Set the palette on `<html>` so content portalled to `document.body` inherits the
 </html>
 ```
 
-Use `socio`, `indigo`, `erden`, `erden-glass`, `cobalt`, `plum` or `clay`. Include `dark` for dark mode and remove it for light mode. For a system setting, resolve `matchMedia('(prefers-color-scheme: dark)')` and listen for changes. The host decides how to store settings and what theme to set for its users. With no `data-theme` the library uses Socio's base palette.
+Use `socio`, `indigo`, `erden`, `erden-glass`, `cobalt`, `plum` or `clay`. Include `dark` for dark mode and remove it for light mode. For a system setting, resolve `matchMedia('(prefers-color-scheme: dark)')` and listen for changes. The host decides how to store settings and what theme to set for its users. With no `data-theme` the library uses the default palette.
 
 `styles.css` ships the utilities used by the library, theme variables and reset rules for component markup. The host styles its own layout. Erden Glass falls back to solid surfaces with reduced transparency, increased contrast or forced colors.
 
@@ -62,6 +62,6 @@ npm run typecheck
 npm pack
 ```
 
-Install the generated `socio-ui-0.1.0.tgz` with `npm install /absolute/path/to/socio-ui-0.1.0.tgz` from a separate React project to test a release candidate.
+Install the generated `erden-ui-0.1.0.tgz` with `npm install /absolute/path/to/erden-ui-0.1.0.tgz` from a separate React project to test a release candidate.
 
-To release, update the version and run `npm publish` with an account authorized to publish under `@socio`. The package uses restricted access on npmjs.com. Grant read access to the consuming accounts and CI tokens.
+To release, update the version and run `npm publish` with an account authorized to publish under `@erden`. The package uses restricted access on npmjs.com. Grant read access to the consuming accounts and CI tokens.

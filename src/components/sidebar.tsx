@@ -229,7 +229,7 @@ function Sidebar({
                 >
                     <SheetHeader className="sr-only">
                         <SheetTitle>Navigation</SheetTitle>
-                        <SheetDescription>Socios, Spaces, recent chats and workspace pages.</SheetDescription>
+                        <SheetDescription>Application navigation links.</SheetDescription>
                     </SheetHeader>
                     <div className="flex h-full w-full flex-col">{children}</div>
                 </SheetContent>

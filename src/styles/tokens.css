@@ -8,15 +8,7 @@
     }
 }
 
-/*
- * Design tokens, seeded from the current chrome so nothing jumps. .dark is
- * on <html> when the theme (packages/client/src/shell/theme.tsx) resolves to dark.
- * Brand is the Socio mint (style.css .rail-brand span). Primary, the
- * fill under text (buttons, badges, today in a calendar), is a darker
- * shade of it in light, so white on it is 4.5:1 or more at rest, hovered,
- * pressed and disabled (packages/client/tests/theme-contrast.test.ts); accents that are
- * no text's background (rings, bars, the caret) keep the brand.
- */
+/* The primary fill is darker than the brand accent to keep white text readable. */
 :root {
     color-scheme: light;
     --radius: 0.6rem;
@@ -55,7 +47,7 @@
     --sidebar-primary-foreground: var(--brand-foreground);
     --sidebar-accent: #f1f1f1;
     --sidebar-accent-foreground: #242424;
-    /* The sidebar's quieter words (a chat's socio, Show all): 4.5:1 on a
+    /* Muted sidebar text: 4.5:1 on a
      hovered or open row too. */
     --sidebar-muted-foreground: #666666;
     --sidebar-border: #e7e7e7;
@@ -69,16 +61,13 @@
     --call-via: #1c544c;
     --call-to: #133d37;
     --call-end: #da5636;
-    /* A chat (ChatTranscript.tsx): the reader's own bubble and its words;
-     the pending look of a message not with the socio yet (sending or
-     queued: a dashed outline on a lighter tint, its words in foreground);
-     links in replies, in another person's bubble and on the pending tint. */
+    /* Message bubbles, pending states and links. */
     --user-bubble: #3d7e75;
     --user-bubble-foreground: #ffffff;
     --user-bubble-pending: #e9f2f0;
     --user-bubble-pending-border: #3d7e75;
     --chat-link: #357360;
-    /* The line over every view while all socios are paused (AppShell.tsx). */
+    /* Banner colors for a paused state. */
     --paused-banner: #f3eee4;
     --paused-banner-foreground: #9b865e;
     --paused-banner-border: #eae1d0;
