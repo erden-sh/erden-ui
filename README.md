@@ -4,6 +4,14 @@
 
 ## Install in a React project
 
+Install the public release from npmjs.com.
+
+```sh
+npm install @erden-sh/ui react@19 react-dom@19
+```
+
+### GitHub Packages prereleases
+
 Add the GitHub Packages registry for the Erden scope to the consuming project's `.npmrc`.
 
 ```ini
@@ -18,6 +26,8 @@ npm install @erden-sh/ui react@19 react-dom@19
 ```
 
 In GitHub Actions, use the workflow's `GITHUB_TOKEN` if the consuming repository has read access to the package. Otherwise, use a personal access token (classic) with `read:packages`. [GitHub Packages authentication](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-npm-registry#authenticating-to-github-packages)
+
+### Use the components
 
 Import the compiled stylesheet once at the application entry. The consuming project can use its existing CSS tooling.
 
@@ -72,6 +82,14 @@ npm pack
 ```
 
 Install the generated `erden-sh-ui-0.1.0.tgz` with `npm install /absolute/path/to/erden-sh-ui-0.1.0.tgz` from a separate React project to test a release candidate.
+
+### Public releases on npm
+
+Bump the version in `package.json` and `package-lock.json` and merge to `main`. The **Publish to npm** workflow publishes the new version automatically and skips versions already on npmjs.com.
+
+The package's Trusted Publishing configuration on npmjs.com authorizes direct publishing from the GitHub organization `erden-sh`, repository `erden-ui`, workflow `publish-npm.yml`, and environment `npm`. [npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers/)
+
+### Internal prereleases on GitHub Packages
 
 Every push to `main`, including a merged pull request, runs type checking and publishes to GitHub Packages with the repository's `GITHUB_TOKEN`. The workflow appends `-main.<run-number>` to the base version in `package.json` and publishes that prerelease with the `latest` tag. For example, run 42 publishes `0.1.0-main.42` when the base version is `0.1.0`.
 

@@ -1,0 +1,58 @@
+name: Publish to npm
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - package.json
+      - package-lock.json
+      - .github/workflows/publish-npm.yml
+
+concurrency:
+  group: publish-npm
+  queue: max
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          registry-url: https://registry.npmjs.org/
+          scope: '@erden-sh'
+      - name: Check whether this version is published
+        id: version
+        run: |
+          node --input-type=module <<'NODE'
+          import { appendFileSync, readFileSync } from 'node:fs';
+
+          const { name, version } = JSON.parse(readFileSync('package.json', 'utf8'));
+          const url = new URL(`/${name.replace('/', '%2f')}`, 'https://registry.npmjs.org/');
+          const response = await fetch(url);
+          if (!response.ok && response.status !== 404) {
+            throw new Error(`npm registry returned HTTP ${response.status}`);
+          }
+          const published = response.ok && Object.hasOwn((await response.json()).versions, version);
+          appendFileSync(process.env.GITHUB_OUTPUT, `published=${published}\n`);
+          if (published) console.log(`${name}@${version} is already published.`);
+          NODE
+      - if: steps.version.outputs.published == 'false'
+        run: npm ci
+      - if: steps.version.outputs.published == 'false'
+        run: npm run typecheck
+      - name: Pack release
+        if: steps.version.outputs.published == 'false'
+        run: |
+          mkdir "$RUNNER_TEMP/erden-npm"
+          npm pack --pack-destination "$RUNNER_TEMP/erden-npm"
+      - name: Publish package
+        if: steps.version.outputs.published == 'false'
+        run: npm publish "$RUNNER_TEMP"/erden-npm/*.tgz --registry https://registry.npmjs.org/ --access public

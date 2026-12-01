@@ -32,6 +32,6 @@ jobs:
           mkdir "$RUNNER_TEMP/erden-package"
           npm pack --pack-destination "$RUNNER_TEMP/erden-package"
       - name: Publish package
-        run: npm publish "$RUNNER_TEMP"/erden-package/*.tgz --tag latest
+        run: npm publish "$RUNNER_TEMP"/erden-package/*.tgz --registry https://npm.pkg.github.com/ --tag latest
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
