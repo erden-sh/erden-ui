@@ -13,6 +13,7 @@ export * from './components/command.js';
 export * from './components/dialog.js';
 export * from './components/dropdown-menu.js';
 export * from './components/input.js';
+export * from './components/native-select.js';
 export * from './components/popover.js';
 export * from './components/quick-actions.js';
 export * from './components/return-focus.js';
