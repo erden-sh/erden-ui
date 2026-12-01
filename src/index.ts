@@ -10,6 +10,7 @@ export * from './components/card.js';
 export * from './components/checkbox.js';
 export * from './components/collapsible.js';
 export * from './components/command.js';
+export * from './components/copyable-code.js';
 export * from './components/dialog.js';
 export * from './components/dropdown-menu.js';
 export * from './components/input.js';
