@@ -14,7 +14,7 @@ This repository owns `@erden-sh/ui`, the shared React UI package for Erden proje
 
 ## Verification and releases
 
-- Use Node.js 24 and npm 11. Run `npm ci`, `npm run typecheck` and `npm pack`.
+- Use Node.js 26 and npm 11. Run `npm ci`, `npm run typecheck` and `npm pack`.
 - For changes to exports, styles or dependencies, install the tarball in a separate React 19 project and check root imports, component subpaths and `@erden-sh/ui/styles.css`.
 - Keep the lockfile current. The build generates `dist/`.
 - Follow semver for public exports, component props and theme tokens. Publish only when requested.

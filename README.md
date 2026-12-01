@@ -50,7 +50,7 @@ export function WorkspaceCard({ onInvite }: { onInvite: () => void }) {
 }
 ```
 
-Each family also has an entry such as `@erden-sh/ui/components/button`. The archive includes the license and third-party notices.
+Each family also has an entry such as `@erden-sh/ui/components/button`. The archive includes the license, the notice and the third-party notices. Erden UI is licensed under Apache-2.0.
 
 ## Apply a theme
 
