@@ -16,7 +16,9 @@
   "scripts": {
     "build": "vite build && tsc -p tsconfig.build.json",
     "prepack": "npm run build",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "check:cached": "npm run typecheck",
+    "test:cached": "npm pack --dry-run"
   },
   "exports": {
     ".": {
