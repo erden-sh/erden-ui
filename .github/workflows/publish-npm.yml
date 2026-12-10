@@ -14,12 +14,14 @@ concurrency:
 
 jobs:
   publish:
-    # npm trusted publishing (the OIDC token below) accepts only GitHub-hosted runners, so this job stays on one.
-    runs-on: ubuntu-latest
+    # Temporary: was ubuntu-latest
+    # While GitHub-hosted runners are unavailable this job runs on Blacksmith. npm trusted publishing (OIDC) accepts only
+    # cloud-hosted runners, so the publish step authenticates with the npm environment's NPM_TOKEN secret (a granular
+    # token). Moving back: restore ubuntu-latest and `id-token: write`, drop NODE_AUTH_TOKEN, and delete the secret.
+    runs-on: blacksmith-2vcpu-ubuntu-2404
     environment: npm
     permissions:
       contents: read
-      id-token: write
     steps:
       - uses: actions/checkout@v6
         with:
@@ -56,4 +58,7 @@ jobs:
           npm pack --pack-destination "$RUNNER_TEMP/erden-npm"
       - name: Publish package
         if: steps.version.outputs.published == 'false'
+        # Temporary: a token instead of trusted publishing (see the job's comment).
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: npm publish "$RUNNER_TEMP"/erden-npm/*.tgz --registry https://registry.npmjs.org/ --access public
